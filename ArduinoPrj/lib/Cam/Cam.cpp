@@ -48,7 +48,7 @@ Cam::Cam(PointXY **p, int nrPolyPoints, int maxCamVal)
     }      
 }
 
-float Cam::UpdateCam(int masterVal)
+float Cam::UpdateCam(unsigned int masterVal)
 {
     float camValue = 0;
     float y_Pn, y_Pnn;

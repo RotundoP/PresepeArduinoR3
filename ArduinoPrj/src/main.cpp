@@ -46,13 +46,13 @@ void loop() {
     static int trackNr = 1;
     tickerMaster.update();
 
-    pwmValue = Sky.UpdateCam(Master.actValue);
+    pwmValue = Sky.UpdateCam(Master.GetActualValue());
     analogWrite(SkyPwmPin,round(pwmValue));
 
-    pwmValue = Comet.UpdateCam(Master.actValue);
+    pwmValue = Comet.UpdateCam(Master.GetActualValue());
     analogWrite(CometStarPwmPin,round(pwmValue));
 
-    pwmValue = DayLight.UpdateCam(Master.actValue);
+    pwmValue = DayLight.UpdateCam(Master.GetActualValue());
     analogWrite(DayLightPwmPin,round(pwmValue));
     //DayLight.printPoints();
   
@@ -72,4 +72,8 @@ void masterUpdate()
 {
     //Serial.println(Master.actValue);
     Master.Update();
+}
+
+void storm(void){
+    
 }

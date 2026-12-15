@@ -4,19 +4,18 @@
     class MasterCam
     {
         public:
-            MasterCam(float tSample, int period); // constructor
-            void Update();
-            void Reset();
-            int actValue;
+            MasterCam(unsigned int period, unsigned int incr); // constructor
+            void Update(void);
+            void Reset(void);
+            unsigned int GetActualValue(void);
 
         private:
-            int maxVal;
-            int samplesTot;
-            int camPeriod; // [s]
-            float updateTime; // [s]
-            int incrsPerSample;
+            unsigned int maxVal;
+            unsigned int samplesTot;
+            unsigned int camPeriod;
+            unsigned int incrsPerSample;
 
-            int counter;
+            unsigned int counter;
     };
 
 #endif

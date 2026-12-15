@@ -28,7 +28,7 @@
     {
         public:
             Cam(PointXY **p, int nrPolyPoints, int maxCamVal);
-            float UpdateCam(int masterVal);
+            float UpdateCam(unsigned int masterVal);
             bool isPointDefOk();
             void printPoints();
 

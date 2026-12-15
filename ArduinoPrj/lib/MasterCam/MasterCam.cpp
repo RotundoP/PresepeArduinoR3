@@ -1,26 +1,25 @@
 #include <MasterCam.h>
 
-MasterCam::MasterCam(float tSample, int period)
+MasterCam::MasterCam(unsigned int period, unsigned int incr)
 {
-    updateTime = tSample;
     camPeriod = period;
-    incrsPerSample = 1;
-
-    samplesTot = (int)(camPeriod / updateTime);
-    maxVal = incrsPerSample * samplesTot;
+    incrsPerSample = incr;
 }
 
 void MasterCam::Update()
 {
     counter = counter + incrsPerSample;
 
-    if (counter > maxVal)
-        counter = 0.0;
+    if (counter > camPeriod)
+        counter = 0;
 
-    actValue = counter;
 }
 
 void MasterCam::Reset()
 {
     counter = 0.0;
+}
+
+unsigned int MasterCam::GetActualValue(){
+    return counter;
 }
