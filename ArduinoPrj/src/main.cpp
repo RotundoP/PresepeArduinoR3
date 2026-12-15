@@ -55,6 +55,9 @@ void loop() {
     // Trigger if mode is changed
     if (mode != prevMode)
         newScene = true;
+    else
+        newScene = false;
+
     prevMode = mode;
 
     switch (mode){
