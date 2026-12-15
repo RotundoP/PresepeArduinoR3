@@ -1,5 +1,8 @@
 #include <MasterCam.h>
 
+/// @brief MasterCam constructor
+/// @param period Max number of increments before restart
+/// @param incr Increment for each call
 MasterCam::MasterCam(unsigned int period, unsigned int incr)
 {
     camPeriod = period;
@@ -17,7 +20,7 @@ void MasterCam::Update()
 
 void MasterCam::Reset()
 {
-    counter = 0.0;
+    counter = 0;
 }
 
 unsigned int MasterCam::GetActualValue(){
