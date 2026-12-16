@@ -62,11 +62,11 @@ void loop() {
 
     switch (mode){
         case 0:
-            classicScene(newScene, 500);
+            classicScene(newScene, 500, 120);
             break;
 
         case 1:
-            classicScene(newScene, 50);
+            classicScene(newScene, 50, 120);
             break;
         
         default:
@@ -95,7 +95,7 @@ void masterUpdate()
     Master.Update();
 }
 
-void classicScene(bool newSetup, uint32_t interval){
+void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (newSetup){
         classicSceneSetup(interval);
         return;

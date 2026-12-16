@@ -3,7 +3,7 @@
 /// @brief MasterCam constructor
 /// @param period Max number of increments before restart
 /// @param incr Increment for each call
-MasterCam::MasterCam(unsigned int period, unsigned int incr)
+MasterCam::MasterCam(uint16_t period, uint16_t incr)
 {
     camPeriod = period;
     incrsPerSample = incr;
@@ -23,6 +23,11 @@ void MasterCam::Reset()
     counter = 0;
 }
 
-unsigned int MasterCam::GetActualValue(){
+uint16_t MasterCam::GetActualValue(){
     return counter;
+}
+
+void MasterCam::ChangePeriod(uint16_t period)
+{
+    camPeriod = period;
 }

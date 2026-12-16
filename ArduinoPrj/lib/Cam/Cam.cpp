@@ -1,21 +1,5 @@
 #include <Cam.h>
 
-PointXY::PointXY(int Px, float Py)
-{
-    x = Px;
-    y = Py;
-}
-
-int PointXY::getX()
-{
-    return x;
-}
-
-float PointXY::getY()
-{
-    return y;
-}
-
 Cam::Cam(PointXY **p, int nrPolyPoints, int maxCamVal)
 {
     pointsDefOk = true;
