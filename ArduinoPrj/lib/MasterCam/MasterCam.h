@@ -2,6 +2,7 @@
 #define MASTERCAM_H
 
 #include <Arduino.h>
+#include "point.h"
 
     class MasterCam
     {
@@ -11,13 +12,13 @@
             void Reset(void);
             uint16_t GetActualValue(void);
             void ChangePeriod(uint16_t period);
+            
 
         private:
             uint16_t maxVal;
             uint16_t samplesTot;
             uint16_t camPeriod;
             uint16_t incrsPerSample;
-
             uint16_t counter;
     };
 

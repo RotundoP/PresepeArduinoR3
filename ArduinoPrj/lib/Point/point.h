@@ -15,15 +15,4 @@
             float y;
     };
 
-    class Points : PointXY
-    {
-        public:
-            Points();
-            //void SetPoints(PointXY p0,PointXY p1,PointXY p2,PointXY p3,PointXY p4 ,PointXY p5, PointXY p6, PointXY p7, PointXY p8);
-
-        private:
-            PointXY points[9];
-    };
-
-
 #endif

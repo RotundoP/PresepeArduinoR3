@@ -1,10 +1,11 @@
 #include <Cam.h>
+#include "constant.h"
 
 Cam::Cam(PointXY **p, int nrPolyPoints, int maxCamVal)
 {
     pointsDefOk = true;
     points = p;
-    nrPoints = nrPolyPoints;
+    nrPoints = 0;
 
     // Check points.X ascending order
     for (int i = 0; i < nrPoints - 1 ; i++)
@@ -80,4 +81,13 @@ void Cam::printPoints()
         Serial.println();
         delay(200);
     }
+}
+
+void Cam::addPoint(PointXY point){
+    if (nrPoints < MAX_CAM_POINTS){
+        points[nrPoints] = point;
+        nrPoints++;
+    } 
+
+
 }

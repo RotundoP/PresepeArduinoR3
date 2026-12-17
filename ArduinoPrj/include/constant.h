@@ -2,7 +2,7 @@
 #define CONSTANT_H
 
 // constant definition
-const float sampleTime = 0.5;
-const int masterCamPeriod = 120;
+const int MAX_CAM_PERIOD = 120;
+const int MAX_CAM_POINTS = 10;
 
 #endif

@@ -2,6 +2,7 @@
 #define Cam_H
     #include <Arduino.h>
     #include "point.h"
+    #include "constant.h"
 
     class Cam
     {
@@ -10,11 +11,13 @@
             float UpdateCam(unsigned int masterVal);
             bool isPointDefOk();
             void printPoints();
+            void addPoint(PointXY point);
 
         private:
             bool pointsDefOk;
-            int nrPoints;
-            PointXY **points;
+            uint8_t nrPoints;
+            PointXY points[MAX_CAM_POINTS];
+            bool pointsValidation();
     };
 
 #endif

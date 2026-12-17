@@ -12,5 +12,5 @@ PointXY dayLight_p7(210, 0.0f);
 PointXY dayLight_p8(240, 0.0f);
 
 PointXY *dayLight_poly[] = {&dayLight_p0, &dayLight_p1, &dayLight_p2, &dayLight_p3, &dayLight_p4, &dayLight_p5, &dayLight_p6, &dayLight_p7, &dayLight_p8}; // Array of pointer to the class type
-Cam DayLight(dayLight_poly, 9, (int)(masterCamPeriod/sampleTime));
+Cam DayLight(dayLight_poly, 9, (int)(MAX_CAM_PERIOD/1));
 
