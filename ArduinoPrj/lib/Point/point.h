@@ -6,13 +6,15 @@
     class PointXY
     {
         public:
-            PointXY(int Px, float Py);
-            int getX();
-            float getY();
+            PointXY(int16_t Px, int16_t Py);
+            int16_t getX();
+            int16_t getY();
+            void setX(int16_t value);
+            void setY(int16_t value);
 
         private:
-            int x;
-            float y;
+            int16_t x;
+            int16_t y;
     };
 
 #endif

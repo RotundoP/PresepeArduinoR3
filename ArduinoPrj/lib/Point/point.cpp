@@ -1,18 +1,29 @@
 #include "point.h"
 
-PointXY::PointXY(int Px, float Py)
+PointXY::PointXY(int16_t Px, int16_t Py)
 {
     x = Px;
     y = Py;
 }
 
-int PointXY::getX()
+int16_t PointXY::getX()
 {
     return x;
 }
 
-float PointXY::getY()
+int16_t PointXY::getY()
 {
     return y;
 }
+
+void PointXY::setX(int16_t value)
+{
+    x = value;
+}
+
+void PointXY::setY(int16_t value)
+{
+    y = value;
+}
+
 

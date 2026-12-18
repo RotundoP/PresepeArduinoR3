@@ -7,11 +7,11 @@
     class Cam
     {
         public:
-            Cam(PointXY **p, int nrPolyPoints, int maxCamVal);
+            Cam();
             float UpdateCam(unsigned int masterVal);
             bool isPointDefOk();
             void printPoints();
-            void addPoint(PointXY point);
+            void addPoint(uint16_t x_value, uint16_t y_value);
 
         private:
             bool pointsDefOk;
