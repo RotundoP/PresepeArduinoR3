@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include <Ticker.h>
-#include "header.h"
 #include "MasterCam.h"
 #include "Cam.h"
 #include "Jr6001.h"
@@ -24,6 +23,10 @@
 MasterCam Master(240, 1);
 Ticker tickerMaster(masterUpdate, 1000.0f, 0, MILLIS);
 
+Cam Sky(100);
+Cam Comet(100);
+Cam DayLight(100);
+
 Jr6001 audioModule;
 char TX_toAudioModule[10];
 
@@ -45,6 +48,8 @@ void setup() {
     pinMode(DayLightPwmPin, OUTPUT);
 
     tickerMaster.start();
+
+
 }
 
 void loop() {
@@ -91,7 +96,7 @@ void loop() {
 
 void masterUpdate()
 {
-    Serial.println(Master.GetActualValue());
+    //Serial.println(Master.GetActualValue());
     Master.Update();
 }
 
@@ -101,13 +106,13 @@ void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
         return;
     }
     
-    pwmValue = Sky.UpdateCam(Master.GetActualValue());
+    pwmValue = Sky.GetCamValue(Master.GetActualValue());
     analogWrite(SkyPwmPin,round(pwmValue));
 
-    pwmValue = Comet.UpdateCam(Master.GetActualValue());
+    pwmValue = Comet.GetCamValue(Master.GetActualValue());
     analogWrite(CometStarPwmPin,round(pwmValue));
 
-    pwmValue = DayLight.UpdateCam(Master.GetActualValue());
+    pwmValue = DayLight.GetCamValue(Master.GetActualValue());
     analogWrite(DayLightPwmPin,round(pwmValue));
 }
 

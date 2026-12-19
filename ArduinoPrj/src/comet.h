@@ -5,5 +5,6 @@
 #include "constant.h"
 
 extern Cam Comet;
+void initCometCam();
 
 #endif

@@ -2,7 +2,6 @@
 #define MASTERCAM_H
 
 #include <Arduino.h>
-#include "point.h"
 
     class MasterCam
     {

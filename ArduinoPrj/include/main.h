@@ -5,5 +5,21 @@
 
 void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod);
 void classicSceneSetup(uint32_t timerInerval);
+void increaseFade(int* value, int increaseUnit);
+void masterUpdate();
+
+enum soundEffect {
+  ROOSTER_1 = 1,
+  ROOSTER_2 = 2,
+  DONKEY = 3,
+  CAMEL = 4,
+  DOG = 5,
+  HORSE = 6,
+  CHICKEN = 7,
+  COW = 8,
+  DUCK = 10,
+  STORM = 3,
+  TUNDER = 4,
+}; 
 
 #endif

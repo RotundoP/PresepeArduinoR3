@@ -6,6 +6,12 @@ PointXY::PointXY(int16_t Px, int16_t Py)
     y = Py;
 }
 
+PointXY::PointXY()
+{
+    x = 0;
+    y = 0;
+}
+
 int16_t PointXY::getX()
 {
     return x;
@@ -16,12 +22,12 @@ int16_t PointXY::getY()
     return y;
 }
 
-void PointXY::setX(int16_t value)
+bool PointXY::setX(int16_t value)
 {
     x = value;
 }
 
-void PointXY::setY(int16_t value)
+bool PointXY::setY(int16_t value)
 {
     y = value;
 }

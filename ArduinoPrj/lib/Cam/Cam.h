@@ -8,16 +8,17 @@
     {
         public:
             Cam();
-            float UpdateCam(unsigned int masterVal);
-            bool isPointDefOk();
+            Cam(int16_t masterPeriod);
+            int16_t GetCamValue(int16_t masterVal);
             void printPoints();
-            void addPoint(uint16_t x_value, uint16_t y_value);
+            bool addPoint(int16_t x_value, int16_t y_value);
 
         private:
             bool pointsDefOk;
             uint8_t nrPoints;
             PointXY points[MAX_CAM_POINTS];
             bool pointsValidation();
+            int16_t masterPeriod;
     };
 
 #endif

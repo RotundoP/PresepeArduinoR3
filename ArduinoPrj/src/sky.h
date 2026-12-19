@@ -5,5 +5,6 @@
 #include "constant.h"
 
 extern Cam Sky;
+void initSkyCam();
 
 #endif
