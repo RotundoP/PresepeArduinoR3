@@ -5,7 +5,7 @@ Cam::Cam(){
     pointsDefOk = false;
 
     nrPoints = 0;
-    masterPeriod = MAX_CAM_PERIOD;
+    masterPeriod = 0;
   
 }
 
@@ -29,6 +29,7 @@ int16_t Cam::GetCamValue(int16_t masterVal){
     {
         for (uint8_t i = 0; i < nrPoints - 1 ; i++)
         {
+            
             x_Pn = (float)points[i].getX();
             y_Pn = (float)points[i].getY();
             x_Pnn = (float)points[i+1].getX();
@@ -39,6 +40,7 @@ int16_t Cam::GetCamValue(int16_t masterVal){
                 //std::cout << "Working on segment " << i << std::endl;
                 
                 camValue = y_Pn + (y_Pnn - y_Pn) / (x_Pnn - x_Pn) * (masterVal - x_Pn);
+                //Serial.print("Cam value: "); Serial.println(camValue, 2);
                 break;
             }
                 
@@ -64,12 +66,14 @@ void Cam::printPoints()
 }
 
 bool Cam::addPoint(int16_t x_value, int16_t y_value){
+    //Serial.print("Adding point: "); Serial.print(x_value); Serial.print(" "); Serial.println(y_value); Serial.print("Nr points: "); Serial.println(nrPoints);
     if (nrPoints < MAX_CAM_POINTS){
         
         points[nrPoints].setX(x_value);
         points[nrPoints].setY(y_value);
         
         nrPoints++;
+        return true;
     } else
         return false; 
 }
@@ -82,15 +86,17 @@ bool Cam::pointsValidation(){
     {
         if (points[i].getX() > points[i+1].getX())
         {
+            Serial.println("Class Cam Error 1");
             result = false;
             break;
         }
     }
 
     // Other checks
+    Serial.print("Master period: "); Serial.println(masterPeriod); Serial.print("First point: "); Serial.println(points[0].getX()); Serial.print("Last point: "); Serial.println(points[nrPoints-1].getX());
     if (points[0].getX() < 0 || points[nrPoints-1].getX() > masterPeriod)
     {
-        //Serial.println("Class Cam Error");
+        Serial.println("Class Cam Error 2");
         //std::cout << "Error on edge points definition" << std::endl;
         result = false;
     }  
@@ -99,4 +105,9 @@ bool Cam::pointsValidation(){
     return result;
 
 
+}
+
+void Cam::ChangePeriod(int16_t period)
+{
+    masterPeriod = period;
 }

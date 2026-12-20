@@ -27,10 +27,10 @@ Cam DayLight(100);
 Jr6001 audioModule;
 char TX_toAudioModule[10];
 
-int mode = 0;
-int prevMode = 0;
+int mode;
+int prevMode;
 float pwmValue = 0.0;
-bool newScene = false;
+bool newScene;
 
 
 void setup() {
@@ -45,6 +45,8 @@ void setup() {
     pinMode(DayLightPwmPin, OUTPUT);
 
     tickerMaster.start();
+    mode = 2;
+    prevMode = -1;
 
 
 }
@@ -64,11 +66,15 @@ void loop() {
 
     switch (mode){
         case 0:
-            classicScene(newScene, 500, 120);
+            classicScene(newScene, 500, 240);
             break;
 
         case 1:
             classicScene(newScene, 50, 240);
+            break;
+
+        case 2:
+            stormScene(newScene, 100, 100);
             break;
         
         default:
@@ -123,6 +129,7 @@ void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     Master.ChangePeriod(camPeriod);
 
     // Setup the cams
+    Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
     Sky.addPoint(30, 0.0f);
     Sky.addPoint(60, 0.0f);
@@ -133,6 +140,7 @@ void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     Sky.addPoint(210, 5.0f);
     Sky.addPoint(240, 5.0f);
 
+    Comet.ChangePeriod(camPeriod);
     Comet.addPoint(0, 0.0f);
     Comet.addPoint(30, 0.0f);
     Comet.addPoint(60, 0.0f);               
@@ -143,6 +151,7 @@ void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     Comet.addPoint(210, 5.0f);
     Comet.addPoint(240, 5.0f);
 
+    DayLight.ChangePeriod(camPeriod);
     DayLight.addPoint(0, 0.0f);
     DayLight.addPoint(30, 30.0f);
     DayLight.addPoint(60, 50.0f);        
@@ -154,6 +163,41 @@ void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     DayLight.addPoint(240, 0.0f);
 }
 
-void stormScene(void){
+void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
+    if (newSetup){
+        stormSceneSetup(interval, camPeriod);
+        return;
+    }
+
+    pwmValue = DayLight.GetCamValue(Master.GetActualValue());
+    analogWrite(DayLightPwmPin,round(pwmValue));
     
+}
+
+
+void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
+    tickerMaster.interval(timerInerval);
+    Master.Reset();
+    Master.ChangePeriod(camPeriod);
+
+    // Setup the cams
+        Sky.ChangePeriod(camPeriod);
+    Sky.addPoint(0, 0.0f);
+    Sky.addPoint(100, 0.0f);
+
+    Comet.ChangePeriod(camPeriod);
+    Comet.addPoint(0, 0.0f);
+    Comet.addPoint(100, 0.0f);
+
+    DayLight.ChangePeriod(camPeriod);
+    DayLight.addPoint(0, 0.0f);
+    DayLight.addPoint(25, 0.0f);
+    DayLight.addPoint(28, 250.0f);
+    DayLight.addPoint(30, 40.0f);        
+    DayLight.addPoint(32, 180.0f);
+    DayLight.addPoint(35, 0.0f);
+    DayLight.addPoint(60, 0.0f);
+    DayLight.addPoint(70, 0.0f);
+    DayLight.addPoint(80, 0.0f);
+    DayLight.addPoint(100, 0.0f);
 }
