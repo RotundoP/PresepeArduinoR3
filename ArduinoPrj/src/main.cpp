@@ -4,9 +4,6 @@
 #include "Cam.h"
 #include "Jr6001.h"
 #include "constant.h"
-#include "sky.h"
-#include "dayLight.h"
-#include "comet.h"
 #include "main.h"
 
 //#define DubugMode
@@ -71,7 +68,7 @@ void loop() {
             break;
 
         case 1:
-            classicScene(newScene, 50, 120);
+            classicScene(newScene, 50, 240);
             break;
         
         default:
@@ -100,9 +97,13 @@ void masterUpdate()
     Master.Update();
 }
 
+/// @brief Classic scene with 3 cams
+/// @param newSetup a boolean to indicate if the scene is new and needs setup
+/// @param interval interval in ms for the master ticker
+/// @param camPeriod period for the camera
 void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (newSetup){
-        classicSceneSetup(interval);
+        classicSceneSetup(interval, camPeriod);
         return;
     }
     
@@ -116,9 +117,41 @@ void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     analogWrite(DayLightPwmPin,round(pwmValue));
 }
 
-void classicSceneSetup(uint32_t timerInerval){
+void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     tickerMaster.interval(timerInerval);
     Master.Reset();
+    Master.ChangePeriod(camPeriod);
+
+    // Setup the cams
+    Sky.addPoint(0, 0.0f);
+    Sky.addPoint(30, 0.0f);
+    Sky.addPoint(60, 0.0f);
+    Sky.addPoint(90, 0.0f);
+    Sky.addPoint(120, 5.0f);
+    Sky.addPoint(150, 10.0f);       
+    Sky.addPoint(180, 10.0f);
+    Sky.addPoint(210, 5.0f);
+    Sky.addPoint(240, 5.0f);
+
+    Comet.addPoint(0, 0.0f);
+    Comet.addPoint(30, 0.0f);
+    Comet.addPoint(60, 0.0f);               
+    Comet.addPoint(90, 0.0f);
+    Comet.addPoint(120, 5.0f);
+    Comet.addPoint(150, 10.0f);
+    Comet.addPoint(180, 10.0f);
+    Comet.addPoint(210, 5.0f);
+    Comet.addPoint(240, 5.0f);
+
+    DayLight.addPoint(0, 0.0f);
+    DayLight.addPoint(30, 30.0f);
+    DayLight.addPoint(60, 50.0f);        
+    DayLight.addPoint(90, 30.0f);
+    DayLight.addPoint(120, 0.0f);
+    DayLight.addPoint(150, 0.0f);
+    DayLight.addPoint(180, 0.0f);
+    DayLight.addPoint(210, 0.0f);
+    DayLight.addPoint(240, 0.0f);
 }
 
 void stormScene(void){

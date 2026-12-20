@@ -30,4 +30,5 @@ uint16_t MasterCam::GetActualValue(){
 void MasterCam::ChangePeriod(uint16_t period)
 {
     camPeriod = period;
+    Reset();
 }
