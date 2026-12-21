@@ -7,6 +7,7 @@ MasterCam::MasterCam(uint16_t period, uint16_t incr)
 {
     camPeriod = period;
     incrsPerSample = incr;
+    startingNewCycle = false;
 }
 
 void MasterCam::Update()
