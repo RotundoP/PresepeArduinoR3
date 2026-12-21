@@ -78,6 +78,19 @@ bool Cam::addPoint(int16_t x_value, int16_t y_value){
         return false; 
 }
 
+bool Cam::clearPoints(){
+
+    for (int i = 0; i < MAX_CAM_POINTS ; i++)
+    {
+        points[i].setX(0);
+        points[i].setY(0);
+    }
+    nrPoints = 0;
+    pointsDefOk = false;
+
+    return true;
+}
+
 bool Cam::pointsValidation(){
     bool result = true;
 

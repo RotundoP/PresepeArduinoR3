@@ -12,6 +12,7 @@
             int16_t GetCamValue(int16_t masterVal);
             void printPoints();
             bool addPoint(int16_t x_value, int16_t y_value);
+            bool clearPoints();
             void ChangePeriod(int16_t period);
 
         private:

@@ -16,7 +16,7 @@
 #define COMETSTARPWM_PIN 3     
 #define SKYPWM_PIN 5  
 #define DAYLIGHTPWM_PIN 6  
-#define CHANGE_MODE_PIN 4
+#define CHANGE_MODE_PIN 12
 
 MasterCam Master(240, 1);
 Ticker tickerMaster(masterUpdate, 1000.0f, 0, MILLIS);
@@ -57,6 +57,7 @@ void setup() {
 void loop() {
     if (digitalRead(CHANGE_MODE_PIN) == true){
         mode = MODE_STORM;
+        Serial.println("Storm mode activated");
     }
 
     if (Master.startingNewCycle){
@@ -117,14 +118,18 @@ void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
 }
 
-void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
+void classicSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     tickerMaster.stop();
-    tickerMaster.interval(timerInerval);
+    tickerMaster.interval(timerInterval);
     
     Master.Reset();
     Master.ChangePeriod(camPeriod);
 
     // Setup the cams
+    Sky.clearPoints();
+    Comet.clearPoints();
+    DayLight.clearPoints();
+
     Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
     Sky.addPoint(30, 0.0f);
@@ -177,14 +182,19 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
 }
 
 
-void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
+void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     tickerMaster.stop();
-    tickerMaster.interval(timerInerval);
+    tickerMaster.interval(timerInterval);
+    //Serial.println("Interval: " + String(timerInterval) + " ms");
 
     Master.Reset();
     Master.ChangePeriod(camPeriod);
 
     // Setup the cams
+    Sky.clearPoints();
+    Comet.clearPoints();
+    DayLight.clearPoints();
+
     Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
     Sky.addPoint(100, 0.0f);
@@ -207,6 +217,7 @@ void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
 
     // Audio module setup
     audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
+    mp3Serial.print(TX_toAudioModule);
     delay(500);
 
     tickerMaster.start();
