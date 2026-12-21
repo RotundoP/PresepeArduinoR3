@@ -124,7 +124,9 @@ void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
 }
 
 void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
+    tickerMaster.stop();
     tickerMaster.interval(timerInerval);
+    
     Master.Reset();
     Master.ChangePeriod(camPeriod);
 
@@ -161,6 +163,8 @@ void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     DayLight.addPoint(180, 0.0f);
     DayLight.addPoint(210, 0.0f);
     DayLight.addPoint(240, 0.0f);
+
+    tickerMaster.start();
 }
 
 void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
@@ -176,12 +180,14 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
 
 
 void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
+    tickerMaster.stop();
     tickerMaster.interval(timerInerval);
+    
     Master.Reset();
     Master.ChangePeriod(camPeriod);
 
     // Setup the cams
-        Sky.ChangePeriod(camPeriod);
+    Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
     Sky.addPoint(100, 0.0f);
 
@@ -200,4 +206,6 @@ void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     DayLight.addPoint(70, 0.0f);
     DayLight.addPoint(80, 0.0f);
     DayLight.addPoint(100, 0.0f);
+
+    tickerMaster.start();
 }
