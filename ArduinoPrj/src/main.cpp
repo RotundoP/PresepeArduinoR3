@@ -5,6 +5,7 @@
 #include "Jr6001.h"
 #include "constant.h"
 #include "main.h"
+#include <SoftwareSerial.h>
 
 //#define DubugMode
 #ifdef DubugMode
@@ -27,6 +28,8 @@ Cam DayLight(100);
 Jr6001 audioModule;
 char TX_toAudioModule[10];
 
+SoftwareSerial mp3Serial(10, 11); // RX = 10 (da TX MP3), TX = 11 (verso RX MP3)
+
 int mode;
 int prevMode;
 float pwmValue = 0.0;
@@ -43,6 +46,8 @@ void setup() {
     pinMode(CometStarPwmPin, OUTPUT);
     pinMode(SkyPwmPin, OUTPUT);
     pinMode(DayLightPwmPin, OUTPUT);
+
+    mp3Serial.begin(9600);
 
     tickerMaster.start();
     mode = 2;
@@ -164,6 +169,7 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     
     if (Master.GetActualValue() == 30){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
+        mp3Serial.print(TX_toAudioModule);
     }
 }
 
