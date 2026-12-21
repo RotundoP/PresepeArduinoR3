@@ -24,4 +24,10 @@ enum soundEffect {
   TUNDER = 4,
 }; 
 
+enum modeScene {
+    MODE_CLASSIC_SLOW = 0,
+    MODE_CLASSIC_FAST = 1,
+    MODE_STORM = 2,
+};
+
 #endif

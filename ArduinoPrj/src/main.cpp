@@ -50,35 +50,37 @@ void setup() {
     mp3Serial.begin(9600);
 
     tickerMaster.start();
-    mode = 2;
+    mode = 0;
     prevMode = -1;
-
-
 }
 
 void loop() {
-    
-    static int trackNr = 1;
-    tickerMaster.update();
+    if (digitalRead(CHANGE_MODE_PIN) == true){
+        mode = MODE_STORM;
+    }
+
+    if (Master.startingNewCycle){
+        if (mode == MODE_STORM)
+            mode = MODE_CLASSIC_SLOW;
+    }    
 
     // Trigger if mode is changed
     if (mode != prevMode)
         newScene = true;
     else
         newScene = false;
-
     prevMode = mode;
 
     switch (mode){
-        case 0:
+        case MODE_CLASSIC_SLOW:
             classicScene(newScene, 500, 240);
             break;
 
-        case 1:
+        case MODE_CLASSIC_FAST:
             classicScene(newScene, 50, 240);
             break;
 
-        case 2:
+        case MODE_STORM:
             stormScene(newScene, 100, 100);
             break;
         
