@@ -81,20 +81,6 @@ void loop() {
             break;
     } 
 
-
-    //DayLight.printPoints();
-  
-
-    //audioModule.play(TX_toAudioModule);
-    //Serial.print(TX_toAudioModule);
-    //delay(2000);
-    //audioModule.setVolume(TX_toAudioModule, 5);
-    //Serial.print(TX_toAudioModule);
-    //delay(2000);
-    //audioModule.playTrack(TX_toAudioModule, trackNr++);
-    //Serial.print(TX_toAudioModule);
-    //////Serial.println(trackNr);
-    //delay(2000);
 }
 
 void masterUpdate()
@@ -176,13 +162,16 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     pwmValue = DayLight.GetCamValue(Master.GetActualValue());
     analogWrite(DayLightPwmPin,round(pwmValue));
     
+    if (Master.GetActualValue() == 30){
+        audioModule.playTrack(TX_toAudioModule, TUNDER);
+    }
 }
 
 
 void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     tickerMaster.stop();
     tickerMaster.interval(timerInerval);
-    
+
     Master.Reset();
     Master.ChangePeriod(camPeriod);
 
@@ -206,6 +195,10 @@ void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
     DayLight.addPoint(70, 0.0f);
     DayLight.addPoint(80, 0.0f);
     DayLight.addPoint(100, 0.0f);
+
+    // Audio module setup
+    audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
+    delay(500);
 
     tickerMaster.start();
 }
