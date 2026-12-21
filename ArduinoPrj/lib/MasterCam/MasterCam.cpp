@@ -13,9 +13,12 @@ void MasterCam::Update()
 {
     counter = counter + incrsPerSample;
 
-    if (counter > camPeriod)
+    if (counter > camPeriod){
         counter = 0;
-
+        startingNewCycle = true;
+    } else{
+        startingNewCycle = false;
+    }
 }
 
 void MasterCam::Reset()

@@ -11,7 +11,7 @@
             void Reset(void);
             uint16_t GetActualValue(void);
             void ChangePeriod(uint16_t period);
-            
+            bool startingNewCycle;
 
         private:
             uint16_t maxVal;
