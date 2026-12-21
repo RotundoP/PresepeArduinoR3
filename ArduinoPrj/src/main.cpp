@@ -13,10 +13,10 @@
     #include "app_api.h"
 #endif
 
-#define CometStarPwmPin 3     
-#define SkyPwmPin 5  
-#define DayLightPwmPin 6  
-
+#define COMETSTARPWM_PIN 3     
+#define SKYPWM_PIN 5  
+#define DAYLIGHTPWM_PIN 6  
+#define CHANGE_MODE_PIN 4
 
 MasterCam Master(240, 1);
 Ticker tickerMaster(masterUpdate, 1000.0f, 0, MILLIS);
@@ -35,7 +35,6 @@ int prevMode;
 float pwmValue = 0.0;
 bool newScene;
 
-
 void setup() {
     #ifdef DubugMode
         debug_init();
@@ -43,9 +42,10 @@ void setup() {
         Serial.begin(9600);
     #endif
     
-    pinMode(CometStarPwmPin, OUTPUT);
-    pinMode(SkyPwmPin, OUTPUT);
-    pinMode(DayLightPwmPin, OUTPUT);
+    pinMode(COMETSTARPWM_PIN, OUTPUT);
+    pinMode(SKYPWM_PIN, OUTPUT);
+    pinMode(DAYLIGHTPWM_PIN, OUTPUT);
+    pinMode(CHANGE_MODE_PIN, INPUT);
 
     mp3Serial.begin(9600);
 
@@ -86,6 +86,7 @@ void loop() {
             break;
     } 
 
+    tickerMaster.update();
 }
 
 void masterUpdate()
@@ -97,7 +98,7 @@ void masterUpdate()
 /// @brief Classic scene with 3 cams
 /// @param newSetup a boolean to indicate if the scene is new and needs setup
 /// @param interval interval in ms for the master ticker
-/// @param camPeriod period for the camera
+/// @param camPeriod period for the cam [units]. 
 void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (newSetup){
         classicSceneSetup(interval, camPeriod);
@@ -105,13 +106,13 @@ void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     }
     
     pwmValue = Sky.GetCamValue(Master.GetActualValue());
-    analogWrite(SkyPwmPin,round(pwmValue));
+    analogWrite(SKYPWM_PIN,round(pwmValue));
 
     pwmValue = Comet.GetCamValue(Master.GetActualValue());
-    analogWrite(CometStarPwmPin,round(pwmValue));
+    analogWrite(COMETSTARPWM_PIN,round(pwmValue));
 
     pwmValue = DayLight.GetCamValue(Master.GetActualValue());
-    analogWrite(DayLightPwmPin,round(pwmValue));
+    analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
 }
 
 void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod){
@@ -165,7 +166,7 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     }
 
     pwmValue = DayLight.GetCamValue(Master.GetActualValue());
-    analogWrite(DayLightPwmPin,round(pwmValue));
+    analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
     
     if (Master.GetActualValue() == 30){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
