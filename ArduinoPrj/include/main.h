@@ -13,16 +13,19 @@ void clearOldScene(void);
 
 enum soundEffect {
   ROOSTER_1 = 1,
-  ROOSTER_2 = 2,
-  DONKEY = 3,
-  CAMEL = 4,
+  DONKEY_1 = 2,
+  SHEEP = 3,
+  DONKEY_2 = 4,
   DOG = 5,
-  HORSE = 6,
-  CHICKEN = 7,
-  COW = 8,
-  DUCK = 10,
-  STORM = 3,
-  TUNDER = 4,
+  HORSE_1 = 6,
+  HORSE_2 = 7,
+  DUCK = 8,
+  COW = 9,
+  FLOCK_2 = 10, 
+  RAIN = 11,
+  THUNDER = 12,
+  SONG_1 = 15,
+  SONG_2 = 16,
 }; 
 
 enum modeScene {
