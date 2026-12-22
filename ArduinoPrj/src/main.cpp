@@ -14,7 +14,7 @@
 #endif
 
 #define COMETSTARPWM_PIN 3     
-#define SKYPWM_PIN 5  
+#define SKYPWM_PIN 9   
 #define DAYLIGHTPWM_PIN 6  
 #define CHANGE_MODE_PIN 12
 
