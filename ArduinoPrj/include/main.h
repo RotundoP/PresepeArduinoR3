@@ -23,7 +23,7 @@ enum soundEffect {
   COW = 9,
   FLOCK_2 = 10, 
   RAIN = 11,
-  THUNDER = 12,
+  TUNDER = 12,
   SONG_1 = 15,
   SONG_2 = 16,
 }; 

@@ -176,7 +176,6 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (Master.GetActualValue() == 30){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
         mp3Serial.print(TX_toAudioModule);
-        mp3Serial.
     }
 }
 
