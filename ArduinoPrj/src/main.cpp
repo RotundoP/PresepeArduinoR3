@@ -165,6 +165,8 @@ void classicSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
 }
 
 void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
+    static bool thunderPlayed = false;
+
     if (newSetup){
         stormSceneSetup(interval, camPeriod);
         return;
@@ -173,9 +175,13 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     pwmValue = DayLight.GetCamValue(Master.GetActualValue());
     analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
     
-    if (Master.GetActualValue() == 30){
+    if (Master.GetActualValue() == 30 && !thunderPlayed){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
-        mp3Serial.print(TX_toAudioModule);
+        //mp3Serial.print(TX_toAudioModule);
+        Serial.print(TX_toAudioModule);
+        thunderPlayed = true;
+    } else if (thunderPlayed && Master.GetActualValue() != 30){
+        thunderPlayed = false;
     }
 }
 
@@ -213,8 +219,8 @@ void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
 
     // Audio module setup
     audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
-    mp3Serial.print(TX_toAudioModule);
-    delay(500);
+    Serial.print(TX_toAudioModule);
+    delay(1500);
 
     tickerMaster.start();
 }
