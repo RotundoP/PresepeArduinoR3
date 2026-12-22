@@ -57,7 +57,7 @@ void setup() {
 void loop() {
     if (digitalRead(CHANGE_MODE_PIN) == true){
         mode = MODE_STORM;
-        Serial.println("Storm mode activated");
+        //Serial.println("Storm mode activated");
     }
 
     if (Master.startingNewCycle){
