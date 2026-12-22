@@ -106,7 +106,7 @@ bool Cam::pointsValidation(){
     }
 
     // Other checks
-    Serial.print("Master period: "); Serial.println(masterPeriod); Serial.print("First point: "); Serial.println(points[0].getX()); Serial.print("Last point: "); Serial.println(points[nrPoints-1].getX());
+    //Serial.print("Master period: "); Serial.println(masterPeriod); Serial.print("First point: "); Serial.println(points[0].getX()); Serial.print("Last point: "); Serial.println(points[nrPoints-1].getX());
     if (points[0].getX() < 0 || points[nrPoints-1].getX() > masterPeriod)
     {
         Serial.println("Class Cam Error 2");
