@@ -126,9 +126,7 @@ void classicSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     Master.ChangePeriod(camPeriod);
 
     // Setup the cams
-    Sky.clearPoints();
-    Comet.clearPoints();
-    DayLight.clearPoints();
+    clearOldScene();
 
     Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
@@ -178,6 +176,7 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (Master.GetActualValue() == 30){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
         mp3Serial.print(TX_toAudioModule);
+        mp3Serial.
     }
 }
 
@@ -191,9 +190,7 @@ void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     Master.ChangePeriod(camPeriod);
 
     // Setup the cams
-    Sky.clearPoints();
-    Comet.clearPoints();
-    DayLight.clearPoints();
+    clearOldScene();
 
     Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
@@ -221,4 +218,13 @@ void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     delay(500);
 
     tickerMaster.start();
+}
+
+void clearOldScene(void){
+    Sky.clearPoints();
+    analogWrite(SKYPWM_PIN,0);
+    Comet.clearPoints();
+    analogWrite(COMETSTARPWM_PIN,0);
+    DayLight.clearPoints();
+    analogWrite(DAYLIGHTPWM_PIN,0);
 }

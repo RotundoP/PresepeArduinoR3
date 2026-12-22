@@ -9,6 +9,7 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod);
 void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod);
 void increaseFade(int* value, int increaseUnit);
 void masterUpdate();
+void clearOldScene(void);
 
 enum soundEffect {
   ROOSTER_1 = 1,
