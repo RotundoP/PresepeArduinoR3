@@ -72,6 +72,12 @@ void loop() {
             case '2':
                 mode = MODE_STORM;
                 break;
+            case '3':
+                mode = MODE_RAIN;
+                break;
+            case '4':
+                mode = MODE_CLASSIC_AUDIO;
+                break;
             default:
                 break;
         }
@@ -109,6 +115,14 @@ void loop() {
 
         case MODE_STORM:
             stormScene(newScene, 100, 100);
+            break;
+
+        case MODE_RAIN:
+            rainScene(newScene, 100, 230);
+            break;
+
+        case MODE_CLASSIC_AUDIO:
+            classicAudioScene(newScene, 500, 360);
             break;
         
         default:
@@ -187,6 +201,10 @@ void classicSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     DayLight.addPoint(210, 0.0f);
     DayLight.addPoint(240, 0.0f);
 
+    audioModule.stop(TX_toAudioModule);
+    mp3Serial.print(TX_toAudioModule);
+    delay(500);
+
     tickerMaster.start();
 }
 
@@ -255,8 +273,151 @@ void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
     // Audio module setup
     audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
     mp3Serial.print(TX_toAudioModule);
-    delay(1500);
+    delay(500);
+    audioModule.stop(TX_toAudioModule);
+    mp3Serial.print(TX_toAudioModule);
+    delay(500);
 
+    tickerMaster.start();
+}
+
+void rainScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
+    static bool rainPlayed = false;
+
+    if (newSetup){
+        rainSceneSetup(interval, camPeriod);
+        return;
+    }
+
+    pwmValue = Sky.GetCamValue(Master.GetActualValue());
+    analogWrite(SKYPWM_PIN,round(pwmValue));
+
+    pwmValue = Comet.GetCamValue(Master.GetActualValue());
+    analogWrite(COMETSTARPWM_PIN,round(pwmValue));
+
+    pwmValue = DayLight.GetCamValue(Master.GetActualValue());
+    analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
+
+    if (Master.GetActualValue() == 2 && !rainPlayed){
+        audioModule.playTrack(TX_toAudioModule, RAIN);
+        mp3Serial.print(TX_toAudioModule);
+        rainPlayed = true;
+    } else if (rainPlayed && Master.GetActualValue() != 2){
+        rainPlayed = false;
+    }
+}
+
+void rainSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
+    tickerMaster.stop();
+    tickerMaster.interval(timerInterval);
+
+    Master.Reset();
+    Master.ChangePeriod(camPeriod);
+
+    // Setup the cams
+    clearOldScene();
+
+    Sky.ChangePeriod(camPeriod);
+    Sky.addPoint(0, 0.0f);
+    Sky.addPoint(35, 40.0f);
+    Sky.addPoint(180, 40.0f);
+    Sky.addPoint(230, 0.0f);
+
+    Comet.ChangePeriod(camPeriod);
+    Comet.addPoint(0, 0.0f);
+    Comet.addPoint(35, 20.0f);
+    Comet.addPoint(180, 20.0f);
+    Comet.addPoint(230, 0.0f);
+
+    DayLight.ChangePeriod(camPeriod);
+    DayLight.addPoint(0, 0.0f);
+    DayLight.addPoint(230, 0.0f);
+
+    // Audio module setup
+    audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
+    mp3Serial.print(TX_toAudioModule);
+    delay(500);
+    audioModule.stop(TX_toAudioModule);
+    mp3Serial.print(TX_toAudioModule);
+    delay(500);
+
+    tickerMaster.start();
+}
+
+void classicAudioScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
+    static bool songPlayed_1 = false;
+    static bool songPlayed_2 = false;
+
+    if (newSetup){
+        classicAudioSceneSetup(interval, camPeriod);
+        return;
+    }
+
+    pwmValue = Sky.GetCamValue(Master.GetActualValue());
+    analogWrite(SKYPWM_PIN,round(pwmValue));
+
+    pwmValue = Comet.GetCamValue(Master.GetActualValue());
+    analogWrite(COMETSTARPWM_PIN,round(pwmValue));
+
+    pwmValue = DayLight.GetCamValue(Master.GetActualValue());
+    analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
+
+    if (Master.GetActualValue() == 2 && !songPlayed_1){
+        audioModule.playTrack(TX_toAudioModule, SONG_1);
+        mp3Serial.print(TX_toAudioModule);
+        songPlayed_1 = true;
+    } else if (songPlayed_1 && Master.GetActualValue() != 2){
+        songPlayed_1 = false;
+    }
+
+    if (Master.GetActualValue() == 180 && !songPlayed_2){
+        audioModule.playTrack(TX_toAudioModule, SONG_2);
+        mp3Serial.print(TX_toAudioModule);
+        songPlayed_2 = true;
+    } else if (songPlayed_2 && Master.GetActualValue() != 180){
+        songPlayed_2 = false;
+    }
+}
+
+void classicAudioSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
+    tickerMaster.stop();
+    tickerMaster.interval(timerInterval);
+
+    Master.Reset();
+    Master.ChangePeriod(camPeriod);
+
+    // Setup the cams
+    clearOldScene();
+
+    Sky.ChangePeriod(camPeriod);
+    Sky.addPoint(0, 0.0f);
+    Sky.addPoint(60, 0.0f);
+    Sky.addPoint(70, 5.0f);
+    Sky.addPoint(100, 10.0f);       
+    Sky.addPoint(120, 10.0f);
+    Sky.addPoint(150, 5.0f);
+    Sky.addPoint(180, 5.0f);
+
+    Comet.ChangePeriod(camPeriod);
+    Comet.addPoint(0, 0.0f);             
+    Comet.addPoint(60, 5.0f);
+    Comet.addPoint(70, 5.0f);
+    Comet.addPoint(100, 10.0f);
+    Comet.addPoint(120, 10.0f);
+    Comet.addPoint(150, 5.0f);
+    Comet.addPoint(180, 5.0f);
+
+    DayLight.ChangePeriod(camPeriod);
+    DayLight.addPoint(0, 0.0f);
+    DayLight.addPoint(180, 0.0f);
+
+    // Audio module setup
+    audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
+    mp3Serial.print(TX_toAudioModule);
+    delay(500);
+    audioModule.stop(TX_toAudioModule);
+    mp3Serial.print(TX_toAudioModule);
+    delay(500);
     tickerMaster.start();
 }
 
