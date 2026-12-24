@@ -198,10 +198,16 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
         return;
     }
 
+    pwmValue = Sky.GetCamValue(Master.GetActualValue());
+    analogWrite(SKYPWM_PIN,round(pwmValue));
+
+    pwmValue = Comet.GetCamValue(Master.GetActualValue());
+    analogWrite(COMETSTARPWM_PIN,round(pwmValue));
+
     pwmValue = DayLight.GetCamValue(Master.GetActualValue());
     analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
     
-    if (Master.GetActualValue() == 30 && !thunderPlayed){
+    if (Master.GetActualValue() == 24 && !thunderPlayed){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
         mp3Serial.print(TX_toAudioModule);
         thunderPlayed = true;
@@ -224,10 +230,14 @@ void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
 
     Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
+    Sky.addPoint(35, 40.0f);
+    Sky.addPoint(60, 40.0f);
     Sky.addPoint(100, 0.0f);
 
     Comet.ChangePeriod(camPeriod);
     Comet.addPoint(0, 0.0f);
+    Comet.addPoint(35, 20.0f);
+    Comet.addPoint(60, 20.0f);
     Comet.addPoint(100, 0.0f);
 
     DayLight.ChangePeriod(camPeriod);
