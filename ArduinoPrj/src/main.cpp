@@ -177,8 +177,7 @@ void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     
     if (Master.GetActualValue() == 30 && !thunderPlayed){
         audioModule.playTrack(TX_toAudioModule, TUNDER);
-        //mp3Serial.print(TX_toAudioModule);
-        Serial.print(TX_toAudioModule);
+        mp3Serial.print(TX_toAudioModule);
         thunderPlayed = true;
     } else if (thunderPlayed && Master.GetActualValue() != 30){
         thunderPlayed = false;
@@ -219,7 +218,7 @@ void stormSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
 
     // Audio module setup
     audioModule.setVolume(TX_toAudioModule, AUDIO_MODULE_VOLUME);
-    Serial.print(TX_toAudioModule);
+    mp3Serial.print(TX_toAudioModule);
     delay(1500);
 
     tickerMaster.start();
