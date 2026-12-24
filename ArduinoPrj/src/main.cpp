@@ -78,6 +78,9 @@ void loop() {
             case '4':
                 mode = MODE_CLASSIC_AUDIO;
                 break;
+            case '5':
+                mode = MODE_CLASSIC_AUDIO_2;
+                break;  
             default:
                 break;
         }
@@ -125,6 +128,10 @@ void loop() {
             classicAudioScene(newScene, 500, 360);
             break;
         
+        case MODE_CLASSIC_AUDIO_2:
+            classicAudioScene_2(newScene, 500, 360);
+            break;
+
         default:
             break;
     } 
@@ -365,6 +372,7 @@ void classicAudioScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (Master.GetActualValue() == 2 && !songPlayed_1){
         audioModule.playTrack(TX_toAudioModule, SONG_1);
         mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
         songPlayed_1 = true;
     } else if (songPlayed_1 && Master.GetActualValue() != 2){
         songPlayed_1 = false;
@@ -373,9 +381,88 @@ void classicAudioScene(bool newSetup, uint32_t interval, uint16_t camPeriod){
     if (Master.GetActualValue() == 180 && !songPlayed_2){
         audioModule.playTrack(TX_toAudioModule, SONG_2);
         mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
         songPlayed_2 = true;
     } else if (songPlayed_2 && Master.GetActualValue() != 180){
         songPlayed_2 = false;
+    }
+}
+
+void classicAudioScene_2(bool newSetup, uint32_t interval, uint16_t camPeriod){
+    static bool effectPlayed_1 = false;
+    static bool effectPlayed_2 = false;
+    static bool effectPlayed_3 = false;
+    static bool effectPlayed_4 = false;
+    static bool effectPlayed_5 = false;
+    static bool effectPlayed_6 = false;
+
+
+    if (newSetup){
+        classicAudioSceneSetup(interval, camPeriod);
+        return;
+    }
+
+    pwmValue = Sky.GetCamValue(Master.GetActualValue());
+    analogWrite(SKYPWM_PIN,round(pwmValue));
+
+    pwmValue = Comet.GetCamValue(Master.GetActualValue());
+    analogWrite(COMETSTARPWM_PIN,round(pwmValue));
+
+    pwmValue = DayLight.GetCamValue(Master.GetActualValue());
+    analogWrite(DAYLIGHTPWM_PIN,round(pwmValue));
+
+    if (Master.GetActualValue() == 2 && !effectPlayed_1){
+        audioModule.playTrack(TX_toAudioModule, DONKEY_1);
+        mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
+        effectPlayed_1 = true;
+    } else if (effectPlayed_1 && Master.GetActualValue() != 2){
+        effectPlayed_1 = false;
+    }
+
+    if (Master.GetActualValue() == 50 && !effectPlayed_2){
+        audioModule.playTrack(TX_toAudioModule, DOG);
+        mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
+        effectPlayed_2 = true;
+    } else if (effectPlayed_2 && Master.GetActualValue() != 50){
+        effectPlayed_2 = false;
+    }
+
+    if (Master.GetActualValue() == 130 && !effectPlayed_3){
+        audioModule.playTrack(TX_toAudioModule, COW);
+        mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
+        effectPlayed_3 = true;
+    } else if (effectPlayed_3 && Master.GetActualValue() != 130){
+        effectPlayed_3 = false;
+    }
+
+    if (Master.GetActualValue() == 200 && !effectPlayed_4){
+        audioModule.playTrack(TX_toAudioModule, FLOCK);
+        mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
+        effectPlayed_4 = true;
+    } else if (effectPlayed_4 && Master.GetActualValue() != 200){
+        effectPlayed_4 = false;
+    }
+
+    if (Master.GetActualValue() == 270 && !effectPlayed_5){
+        audioModule.playTrack(TX_toAudioModule, HORSE_1);
+        mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
+        effectPlayed_5 = true;
+    } else if (effectPlayed_5 && Master.GetActualValue() != 270){
+        effectPlayed_5 = false;
+    }
+
+    if (Master.GetActualValue() == 330 && !effectPlayed_6){
+        audioModule.playTrack(TX_toAudioModule, DUCK);
+        mp3Serial.print(TX_toAudioModule);
+        Serial.println(TX_toAudioModule);
+        effectPlayed_6 = true;
+    } else if (effectPlayed_6 && Master.GetActualValue() != 330){
+        effectPlayed_6 = false;
     }
 }
 
@@ -391,21 +478,21 @@ void classicAudioSceneSetup(uint32_t timerInterval, uint16_t camPeriod){
 
     Sky.ChangePeriod(camPeriod);
     Sky.addPoint(0, 0.0f);
-    Sky.addPoint(60, 0.0f);
-    Sky.addPoint(70, 5.0f);
-    Sky.addPoint(100, 10.0f);       
-    Sky.addPoint(120, 10.0f);
-    Sky.addPoint(150, 5.0f);
-    Sky.addPoint(180, 5.0f);
+    Sky.addPoint(120, 0.0f);
+    Sky.addPoint(140, 5.0f);
+    Sky.addPoint(200, 10.0f);       
+    Sky.addPoint(240, 10.0f);
+    Sky.addPoint(300, 5.0f);
+    Sky.addPoint(360, 5.0f);
 
     Comet.ChangePeriod(camPeriod);
     Comet.addPoint(0, 0.0f);             
-    Comet.addPoint(60, 5.0f);
-    Comet.addPoint(70, 5.0f);
-    Comet.addPoint(100, 10.0f);
-    Comet.addPoint(120, 10.0f);
-    Comet.addPoint(150, 5.0f);
-    Comet.addPoint(180, 5.0f);
+    Comet.addPoint(120, 5.0f);
+    Comet.addPoint(140, 5.0f);
+    Comet.addPoint(200, 10.0f);
+    Comet.addPoint(240, 10.0f);
+    Comet.addPoint(300, 5.0f);
+    Comet.addPoint(360, 5.0f);
 
     DayLight.ChangePeriod(camPeriod);
     DayLight.addPoint(0, 0.0f);

@@ -7,6 +7,7 @@ void classicScene(bool newSetup, uint32_t interval, uint16_t camPeriod);
 void classicSceneSetup(uint32_t timerInerval, uint16_t camPeriod);
 void classicAudioSceneSetup(uint32_t timerInerval, uint16_t camPeriod);
 void classicAudioScene(bool newSetup, uint32_t interval, uint16_t camPeriod);
+void classicAudioScene_2(bool newSetup, uint32_t interval, uint16_t camPeriod);
 void stormScene(bool newSetup, uint32_t interval, uint16_t camPeriod);
 void stormSceneSetup(uint32_t timerInerval, uint16_t camPeriod);
 void rainScene(bool newSetup, uint32_t interval, uint16_t camPeriod);
@@ -25,7 +26,7 @@ enum soundEffect {
   HORSE_2 = 7,
   DUCK = 8,
   COW = 9,
-  FLOCK_2 = 10, 
+  FLOCK = 10, 
   RAIN = 11,
   TUNDER = 12,
   SONG_1 = 15,
@@ -38,6 +39,7 @@ enum modeScene {
     MODE_STORM = 2,
     MODE_RAIN = 3,
     MODE_CLASSIC_AUDIO = 4,
+    MODE_CLASSIC_AUDIO_2 = 5,
 };
 
 #endif
