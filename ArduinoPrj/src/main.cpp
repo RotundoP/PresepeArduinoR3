@@ -28,6 +28,8 @@ Cam DayLight(100);
 Jr6001 audioModule;
 char TX_toAudioModule[10];
 
+int incomingByte = 0; // for incoming serial data
+
 SoftwareSerial mp3Serial(10, 11); // RX = 10 (da TX MP3), TX = 11 (verso RX MP3)
 
 int mode;
@@ -55,6 +57,30 @@ void setup() {
 }
 
 void loop() {
+    // send data only when you receive data:
+    if (Serial.available() > 0) {
+        // read the incoming byte:
+        incomingByte = Serial.read();
+
+        switch (incomingByte){
+            case '0':
+                mode = MODE_CLASSIC_SLOW;
+                break;
+            case '1':
+                mode = MODE_CLASSIC_FAST;
+                break;
+            case '2':
+                mode = MODE_STORM;
+                break;
+            default:
+                break;
+        }
+
+        // say what you got:
+        //Serial.print("I received: ");
+        //Serial.println(incomingByte, DEC);
+    }
+
     if (digitalRead(CHANGE_MODE_PIN) == true){
         mode = MODE_STORM;
         //Serial.println("Storm mode activated");
@@ -88,7 +114,7 @@ void loop() {
         default:
             break;
     } 
-
+    
     tickerMaster.update();
 }
 
